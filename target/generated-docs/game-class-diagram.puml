@@ -1,0 +1,189 @@
+@startuml
+
+class com.balitechy.spacewar.main.Game {
+	{field} {static} +HEIGHT : int
+	{field} {static} +SCALE : int
+	{field} +TITLE : String
+	{field} {static} +WIDTH : int
+	{field} -running : boolean
+	{field} {static} -serialVersionUID : long
+	{field} -thread : Thread
+	{method} +init () : void
+	{method} +keyPressed ( paramKeyEvent1 : java.awt.event.KeyEvent ) : void
+	{method} +keyReleased ( paramKeyEvent1 : java.awt.event.KeyEvent ) : void
+	{method}  {static} +main ( paramString;1 : [Ljava.lang.String; ) : void
+	{method} +render () : void
+	{method} +run () : void
+	{method} -start () : void <<synchronized>> 
+	{method} -stop () : void <<synchronized>> 
+	{method} +tick () : void
+}
+
+
+class com.balitechy.spacewar.main.InputHandler {
+	{method} +keyPressed ( paramKeyEvent1 : java.awt.event.KeyEvent ) : void
+	{method} +keyReleased ( paramKeyEvent1 : java.awt.event.KeyEvent ) : void
+}
+
+
+class com.balitechy.spacewar.main.core.Bullet {
+	{field} {static} +HEIGHT : int
+	{field} {static} +WIDTH : int
+	{field} -x : double
+	{field} -y : double
+	{method} +tick () : void
+}
+
+
+class com.balitechy.spacewar.main.core.BulletController {
+	{method} +addBullet ( paramBullet1 : com.balitechy.spacewar.main.core.Bullet ) : void
+	{method} +getBullets () : java.util.List
+	{method} +tick () : void
+}
+
+
+class com.balitechy.spacewar.main.core.Player {
+	{field} {static} +HEIGHT : int
+	{field} {static} +WIDTH : int
+	{field} -arenaHeight : int
+	{field} -arenaWidth : int
+	{field} -velX : double
+	{field} -velY : double
+	{field} -x : double
+	{field} -y : double
+	{method} +shoot () : void
+	{method} +tick () : void
+}
+
+
+interface com.balitechy.spacewar.main.render.api.BackgroundRenderer {
+	{method}  {abstract} +render ( paramGraphics1 : java.awt.Graphics , paramint2 : int , paramint3 : int ) : void
+}
+
+
+interface com.balitechy.spacewar.main.render.api.BulletRenderer {
+	{method}  {abstract} +render ( paramGraphics1 : java.awt.Graphics , paramBullet2 : com.balitechy.spacewar.main.core.Bullet ) : void
+}
+
+
+interface com.balitechy.spacewar.main.render.api.PlayerRenderer {
+	{method}  {abstract} +render ( paramGraphics1 : java.awt.Graphics , paramPlayer2 : com.balitechy.spacewar.main.core.Player ) : void
+}
+
+
+class com.balitechy.spacewar.main.render.factory.ColorfulVectorRendererFactory {
+	{method} +createBackgroundRenderer () : com.balitechy.spacewar.main.render.api.BackgroundRenderer
+	{method} +createBulletRenderer () : com.balitechy.spacewar.main.render.api.BulletRenderer
+	{method} +createPlayerRenderer () : com.balitechy.spacewar.main.render.api.PlayerRenderer
+}
+
+
+class com.balitechy.spacewar.main.render.factory.FactoryBootstrap {
+	{field} {static} -DEFAULT_FACTORY : String
+	{field} {static} -KEY : String
+	{method}  {static} +load () : com.balitechy.spacewar.main.render.factory.RendererFactory
+}
+
+
+interface com.balitechy.spacewar.main.render.factory.RendererFactory {
+	{method}  {abstract} +createBackgroundRenderer () : com.balitechy.spacewar.main.render.api.BackgroundRenderer
+	{method}  {abstract} +createBulletRenderer () : com.balitechy.spacewar.main.render.api.BulletRenderer
+	{method}  {abstract} +createPlayerRenderer () : com.balitechy.spacewar.main.render.api.PlayerRenderer
+}
+
+
+class com.balitechy.spacewar.main.render.factory.SpriteRendererFactory {
+	{method} +createBackgroundRenderer () : com.balitechy.spacewar.main.render.api.BackgroundRenderer
+	{method} +createBulletRenderer () : com.balitechy.spacewar.main.render.api.BulletRenderer
+	{method} +createPlayerRenderer () : com.balitechy.spacewar.main.render.api.PlayerRenderer
+}
+
+
+class com.balitechy.spacewar.main.render.factory.VectorRendererFactory {
+	{method} +createBackgroundRenderer () : com.balitechy.spacewar.main.render.api.BackgroundRenderer
+	{method} +createBulletRenderer () : com.balitechy.spacewar.main.render.api.BulletRenderer
+	{method} +createPlayerRenderer () : com.balitechy.spacewar.main.render.api.PlayerRenderer
+}
+
+
+class com.balitechy.spacewar.main.render.sprite.SpriteBackgroundRenderer {
+	{field} -bg : java.awt.image.BufferedImage
+	{method} +render ( paramGraphics1 : java.awt.Graphics , paramint2 : int , paramint3 : int ) : void
+}
+
+
+class com.balitechy.spacewar.main.render.sprite.SpriteBulletRenderer {
+	{field} -bulletImg : java.awt.image.BufferedImage
+	{field} -sheet : java.awt.image.BufferedImage
+	{method} +render ( paramGraphics1 : java.awt.Graphics , paramBullet2 : com.balitechy.spacewar.main.core.Bullet ) : void
+}
+
+
+class com.balitechy.spacewar.main.render.sprite.SpritePlayerRenderer {
+	{field} -playerImg : java.awt.image.BufferedImage
+	{field} -sheet : java.awt.image.BufferedImage
+	{method} +render ( paramGraphics1 : java.awt.Graphics , paramPlayer2 : com.balitechy.spacewar.main.core.Player ) : void
+}
+
+
+class com.balitechy.spacewar.main.render.sprite.SpritesImageLoader {
+	{method}  {static} +load ( paramString1 : String ) : java.awt.image.BufferedImage
+}
+
+
+class com.balitechy.spacewar.main.render.vector.VectorBackgroundRenderer {
+	{method} +render ( paramGraphics1 : java.awt.Graphics , paramint2 : int , paramint3 : int ) : void
+}
+
+
+class com.balitechy.spacewar.main.render.vector.VectorBulletRenderer {
+	{method} +render ( paramGraphics1 : java.awt.Graphics , paramBullet2 : com.balitechy.spacewar.main.core.Bullet ) : void
+}
+
+
+class com.balitechy.spacewar.main.render.vector.VectorPlayerRenderer {
+	{method} +render ( paramGraphics1 : java.awt.Graphics , paramPlayer2 : com.balitechy.spacewar.main.core.Player ) : void
+}
+
+
+class com.balitechy.spacewar.main.render.vectorColor.ColorfulVectorBackgroundRenderer {
+	{method} +render ( paramGraphics1 : java.awt.Graphics , paramint2 : int , paramint3 : int ) : void
+}
+
+
+class com.balitechy.spacewar.main.render.vectorColor.ColorfulVectorBulletRenderer {
+	{method} +render ( paramGraphics1 : java.awt.Graphics , paramBullet2 : com.balitechy.spacewar.main.core.Bullet ) : void
+}
+
+
+class com.balitechy.spacewar.main.render.vectorColor.ColorfulVectorPlayerRenderer {
+	{method} +render ( paramGraphics1 : java.awt.Graphics , paramPlayer2 : com.balitechy.spacewar.main.core.Player ) : void
+}
+
+
+
+
+com.balitechy.spacewar.main.Game -->  com.balitechy.spacewar.main.core.BulletController : bullets
+com.balitechy.spacewar.main.Game -->  com.balitechy.spacewar.main.core.Player : player
+com.balitechy.spacewar.main.Game -->  com.balitechy.spacewar.main.render.api.BackgroundRenderer : backgroundRenderer
+com.balitechy.spacewar.main.Game -->  com.balitechy.spacewar.main.render.api.BulletRenderer : bulletRenderer
+com.balitechy.spacewar.main.Game -->  com.balitechy.spacewar.main.render.api.PlayerRenderer : playerRenderer
+com.balitechy.spacewar.main.Game -->  com.balitechy.spacewar.main.render.factory.RendererFactory : factory
+com.balitechy.spacewar.main.InputHandler -->  com.balitechy.spacewar.main.Game : game
+com.balitechy.spacewar.main.core.BulletController "1" o-- "0..*"  com.balitechy.spacewar.main.core.Bullet : bl
+com.balitechy.spacewar.main.core.Player *--  com.balitechy.spacewar.main.core.BulletController : bullets
+com.balitechy.spacewar.main.render.factory.ColorfulVectorRendererFactory ..|>  com.balitechy.spacewar.main.render.factory.RendererFactory
+com.balitechy.spacewar.main.render.factory.SpriteRendererFactory ..|>  com.balitechy.spacewar.main.render.factory.RendererFactory
+com.balitechy.spacewar.main.render.factory.VectorRendererFactory ..|>  com.balitechy.spacewar.main.render.factory.RendererFactory
+com.balitechy.spacewar.main.render.sprite.SpriteBackgroundRenderer ..|>  com.balitechy.spacewar.main.render.api.BackgroundRenderer
+com.balitechy.spacewar.main.render.sprite.SpriteBulletRenderer ..|>  com.balitechy.spacewar.main.render.api.BulletRenderer
+com.balitechy.spacewar.main.render.sprite.SpritePlayerRenderer ..|>  com.balitechy.spacewar.main.render.api.PlayerRenderer
+com.balitechy.spacewar.main.render.vector.VectorBackgroundRenderer ..|>  com.balitechy.spacewar.main.render.api.BackgroundRenderer
+com.balitechy.spacewar.main.render.vector.VectorBulletRenderer ..|>  com.balitechy.spacewar.main.render.api.BulletRenderer
+com.balitechy.spacewar.main.render.vector.VectorPlayerRenderer ..|>  com.balitechy.spacewar.main.render.api.PlayerRenderer
+com.balitechy.spacewar.main.render.vectorColor.ColorfulVectorBackgroundRenderer ..|>  com.balitechy.spacewar.main.render.api.BackgroundRenderer
+com.balitechy.spacewar.main.render.vectorColor.ColorfulVectorBulletRenderer ..|>  com.balitechy.spacewar.main.render.api.BulletRenderer
+com.balitechy.spacewar.main.render.vectorColor.ColorfulVectorPlayerRenderer ..|>  com.balitechy.spacewar.main.render.api.PlayerRenderer
+
+
+@enduml
